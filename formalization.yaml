@@ -100,11 +100,7 @@ related_formalizations:
   - id: "https://github.com/LionSR/QICLean/pull/1566"
     relationship: "adapts"
     note: >-
-      Maximilian Lutz originally authored the 12 Global Markov proof modules
-      (QICLean.Analysis.Complex.StripPoisson, QICLean.ManyBody.Sites.Lattice.IntegerBox,
-      QICLean.ManyBody.Sites.OrderedNorm, QICLean.ManyBody.Dynamics.OrderedLocality.*,
-      and QICLean.ManyBody.Entropy.GibbsMarkov.*) and contributed them to
-      LionSR/QICLean in PR #1566 (merged at commit 9589affe). Because upstream
+      See PR #1566 (merged at commit 9589affe). Because upstream
       QICLean has not yet migrated its 2,100+ files to Lean 4's module system,
       this standalone repository ports Maximilian Lutz's 12 proof modules and
       their minimal 107-module QICLean dependency slice to Lean v4.37.1 modules,
@@ -227,4 +223,4 @@ acknowledgements: >-
   (hexagon:2612.03328v1); Sirui Lu, Erickson Tjoa, J. Ignacio Cirac, and the
   QICLean / TNLean contributors for the Apache-2.0 quantum information and
   many-body Lean 4 library (https://github.com/LionSR/QICLean, arXiv:2607.07857);
-  the Mathlib and Lean 4 communities; and the Palomar Registry maintainers.
+  the Mathlib and Lean 4 communities.
