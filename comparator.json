@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GlobalMarkov.gibbsState_conditionalMutualInformation_le",
+    "GlobalMarkov.conditionalMutualInformation_le_relativeEntropy_add",
+    "GlobalMarkov.med_freeEnergy_gap_le"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

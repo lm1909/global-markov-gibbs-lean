@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Global Markov property of quantum Gibbs states"
+  description: >-
+    Lean 4 formalization of Theorems 1, 2, and 3 of Isaac H. Kim, "Global Markov
+    property of quantum Gibbs states" (hexagon:2612.03328v1). For any finite box
+    Λ ⊆ ℤ^D with finite-dimensional local Hilbert spaces of dimension
+    1 ≤ dim ℋ_x ≤ d, any tripartition A, B, C of Λ, and any local Hamiltonian
+    H = ∑_Z h_Z of ℓ¹-diameter at most r_H ≥ 1 and on-site operator-norm budget
+    at most J ≥ 0 at inverse temperature β ≥ 0, there exist constants M, c > 0
+    depending only on (D, d, r_H) such that: (1) the quantum Gibbs state
+    σ = e^{-β H} / Tr(e^{-β H}) satisfies the exponential conditional mutual
+    information bound
+    I(A : C | B)_σ ≤ M (1 + β J) |∂A| (β J / (1 + β J))^{c · dist(A, C)};
+    (2) every quantum state ρ on Λ satisfies
+    I(A : C | B)_ρ ≤ D(ρ ‖ σ) + M (1 + β J) |∂A| (β J / (1 + β J))^{c · dist(A, C)};
+    and (3) whenever dist(A, C) > r_H, the Markov entropy decomposition (MED)
+    free-energy relaxation satisfies
+    F⋆ - F⋆_{A:C|B} ≤ M (1 + β J) |∂A| (β J / (1 + β J))^{c · dist(A, C)}.
+  authors:
+    - "Maximilian Lutz"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Maximilian Lutz"
+
+classification:
+  arxiv: ["quant-ph", "math-ph"]
+  msc2020: ["82B10", "81P45", "94A17"]
+
+sources:
+  - title: "Global Markov property of quantum Gibbs states"
+    authors:
+      - "Isaac H. Kim"
+    id: "hexagon:2612.03328v1"
+    type: "paper"
+    location: "https://hexagonmath.org/2612.03328v1"
+    relationship: "formalizes"
+    note: >-
+      Preprint posted in December 2026 on Hexagon Math (https://hexagonmath.org/2612.03328v1);
+      an offline reviewer without network access cannot independently fetch this
+      preprint, so no claims beyond the cited statements are made. In the paper's
+      "Note added", Kim notes concurrent independent results by Kuwahara & Nishikawa
+      and by Yang. This formalization proves Theorems 1, 2, and 3 (Section 2) together
+      with the complete proof machinery of Sections 3–4: Proposition 1 via complex
+      strip Poisson–Hirschman interpolation and the Gibbs variational principle, and
+      Lemma 1 and Proposition 2 via ordered-norm real-time unitary locality bounds
+      on finite boxes in ℤ^D.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/LionSR/QICLean"
+    relationship: "builds-on"
+    note: >-
+      Builds on 107 foundational Apache-2.0 quantum-information and many-body
+      modules from LionSR/QICLean (Sirui Lu, Erickson Tjoa, J. Ignacio Cirac, and
+      contributors, arXiv:2607.07857), vendored and modified here to add Lean
+      v4.37.1 module headers and visibility annotations.
+  - id: "https://github.com/LionSR/QICLean/pull/1566"
+    relationship: "adapts"
+    note: >-
+      Maximilian Lutz originally authored the 12 Global Markov proof modules
+      (QICLean.Analysis.Complex.StripPoisson, QICLean.ManyBody.Sites.Lattice.IntegerBox,
+      QICLean.ManyBody.Sites.OrderedNorm, QICLean.ManyBody.Dynamics.OrderedLocality.*,
+      and QICLean.ManyBody.Entropy.GibbsMarkov.*) and contributed them to
+      LionSR/QICLean in PR #1566 (merged at commit 9589affe). Because upstream
+      QICLean has not yet migrated its 2,100+ files to Lean 4's module system,
+      this standalone repository ports Maximilian Lutz's 12 proof modules and
+      their minimal 107-module QICLean dependency slice to Lean v4.37.1 modules,
+      paired with a self-contained Mathlib-only Challenge.lean and equivalence
+      bridge in Solution.lean.
+  - id: "https://github.com/todd866/nine-fourths"
+    relationship: "independent"
+    note: >-
+      An independent Lean 4 repository formalizing Proposition 1 for full-rank
+      states conditionally on an assumed strip Poisson–Jensen hypothesis,
+      without Section 4 or Theorems 1–3.
+
+status:
+  scope: >-
+    Complete formalization of Theorems 1, 2, and 3 (Section 2), Proposition 1
+    (Section 3), and Lemma 1 and Proposition 2 (Section 4) of Kim
+    (hexagon:2612.03328v1), proved from Mathlib and the vendored Apache-2.0
+    QICLean library slice with zero sorrys in Solution.lean and QICLean/ (apart
+    from the three intentional statement placeholders in Challenge.lean compared
+    by Comparator) and only Lean's standard axioms. Informal discussion remarks
+    outside Theorems 1–3 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity multi-agent system)"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        AI-assisted multi-agent Lean 4 formalization directed by Maximilian Lutz,
+        using parallel subagents for library research, theorem proving, Lean 4.37.1
+        module-system porting, and independent adversarial statement and policy
+        audits against the LaTeX source of hexagon:2612.03328v1.
+      cost:
+        wall_time: "approx. 2 days elapsed"
+        spend_usd: "not tracked"
+        hardware: "local Linux workstation + cloud LLM API"
+      prompting_notes: >-
+        Decomposed the paper into independent Lean modules (complex strip
+        Poisson analysis, integer box geometry, ordered norms, real-time ordered
+        locality, Gibbs/MED entropy), verified with Lean 4.37.1 and lake
+        comparator (Lean kernel, NanoDa, and con-ron), and audited the Mathlib-only
+        Challenge statements adversarially against main.tex.
+  spend_usd: "not tracked"
+  notes: >-
+    Human-directed AI-agent formalization. All proofs are mechanically verified
+    by Lean's kernel and independent external kernels (NanoDa and con-ron) via
+    lake comparator.
+
+fidelity:
+  divergences: >-
+    No mathematical weakenings relative to Theorems 1–3 of hexagon:2612.03328v1.
+    Minor formalization conventions: (1) Theorems 1, 2, and 3 each quantify
+    `∃ M > 0, ∃ c > 0` separately; setting ρ = σ in Theorem 2 immediately yields
+    Theorem 1 with the exact same constants (since D(σ ‖ σ) = 0), and because
+    M (1 + β J) |∂A| (β J / (1 + β J))^{c · dist(A, C)} is increasing in M and
+    decreasing in c (as 0 ≤ β J / (1 + β J) < 1), taking M = max(M₁, M₂, M₃)
+    and c = min(c₁, c₂, c₃) makes separate existential quantification logically
+    equivalent to a single shared (M, c) across all three theorems (and the proof
+    in Solution.lean constructs shared explicit constants M(D, d, r_H) and
+    c(D, d, r_H)). (2) `regionDist A C` is defined as 0 when A or C is empty:
+    when C = ∅ and ∂A ≠ ∅, the RHS of Theorems 1–2 evaluates to M (1 + β J) |∂A| ≥ 0
+    rather than 0 under the convention dist(A, ∅) = +∞, while I(A : ∅ | B)_ρ = 0
+    identically; on all nonempty A, C (including all cases of Theorem 3, since
+    1 ≤ r_H < dist(A, C) forces A and C nonempty), `regionDist A C` equals the
+    exact graph distance min_{x ∈ A, y ∈ C} ‖x - y‖₁. (3) Local Hilbert-space
+    basis types X x satisfy `[∀ x, Nonempty (X x)]` and `Fintype.card (X x) ≤ d`
+    (i.e. 1 ≤ dim ℋ_x ≤ d) and live in `Type 0` together with the interaction
+    index type `ι : Type` (covering all finite bases such as `Fin d`).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent adversarial statement-fidelity audit agent (Gemini Neon)"
+    - "Independent adversarial Palomar editorial audit agent (Gemini Carbon)"
+  notes: >-
+    Two independent adversarial audit passes checked every definition, norm,
+    logarithm/exponential convention, quantifier, and theorem statement in
+    Challenge.lean and Solution.lean against the LaTeX source of
+    hexagon:2612.03328v1 and against Palomar's policy criteria, finding zero
+    statement-fidelity discrepancies.
+
+alignment:
+  namespace: "GlobalMarkov"
+  statements:
+    - source: "Theorem 1 (thm:cmi, Section 2)"
+      lean: "GlobalMarkov.gibbsState_conditionalMutualInformation_le"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Exact formalization of the exponential decay bound on the conditional
+        mutual information I(A : C | B)_σ of quantum Gibbs states on finite boxes
+        Λ ⊆ ℤ^D for arbitrary local Hilbert-space dimensions 1 ≤ dim ℋ_x ≤ d,
+        interaction range ≤ r_H ≥ 1, on-site norm budget ≤ J ≥ 0, and inverse
+        temperature β ≥ 0.
+    - source: "Theorem 2 (thm:arbitrary, Section 2)"
+      lean: "GlobalMarkov.conditionalMutualInformation_le_relativeEntropy_add"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Exact formalization of I(A : C | B)_ρ ≤ D(ρ ‖ σ) + M (1 + β J) |∂A|
+        (β J / (1 + β J))^{c · dist(A, C)} for arbitrary density matrices ρ on Λ.
+        In finite dimensions, spectrum ℝ ρ is finite so CFC.log ρ acts
+        eigenvalue-wise with 0 log 0 = 0 even for singular ρ, while σ > 0 is
+        strictly positive definite; specializing ρ = σ yields Theorem 1 with the
+        same constants M and c.
+    - source: "Theorem 3 (thm:med, Section 2)"
+      lean: "GlobalMarkov.med_freeEnergy_gap_le"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Exact formalization of the Markov entropy decomposition free-energy gap
+        bound F⋆ - F⋆_{A:C|B} ≤ M (1 + β J) |∂A| (β J / (1 + β J))^{c · dist(A, C)}
+        whenever dist(A, C) > r_H, with H_L = ∑_{Z ⊆ A ∪ B} h_Z and H_R = H - H_L.
+
+acknowledgements: >-
+  Isaac H. Kim for the paper "Global Markov property of quantum Gibbs states"
+  (hexagon:2612.03328v1); Sirui Lu, Erickson Tjoa, J. Ignacio Cirac, and the
+  QICLean / TNLean contributors for the Apache-2.0 quantum information and
+  many-body Lean 4 library (https://github.com/LionSR/QICLean, arXiv:2607.07857);
+  the Mathlib and Lean 4 communities; and the Palomar Registry maintainers.
