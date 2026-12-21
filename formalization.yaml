@@ -38,17 +38,56 @@ sources:
     location: "https://hexagonmath.org/2612.03328v1"
     relationship: "formalizes"
     note: >-
-      Preprint posted in December 2026 on Hexagon Math (https://hexagonmath.org/2612.03328v1);
-      an offline reviewer without network access cannot independently fetch this
-      preprint, so no claims beyond the cited statements are made. In the paper's
-      "Note added", Kim notes concurrent independent results by Kuwahara & Nishikawa
-      and by Yang. This formalization proves Theorems 1, 2, and 3 (Section 2) together
-      with the complete proof machinery of Sections 3–4: Proposition 1 via complex
-      strip Poisson–Hirschman interpolation and the Gibbs variational principle, and
-      Lemma 1 and Proposition 2 via ordered-norm real-time unitary locality bounds
-      on finite boxes in ℤ^D.
+      Formalizes Theorems 1 (thm:cmi), 2 (thm:arbitrary), and 3 (thm:med) of
+      Section 2 together with the complete proof of Sections 3–4 (Proposition 1
+      via complex-strip Poisson–Hirschman interpolation and the Gibbs
+      variational principle; Lemma 1 and Proposition 2 via real-time unitary
+      locality bounds in the ordered projective norm on finite boxes in ℤ^D).
+      Posted in December 2026 on the Hexagon Math preprint server (not yet
+      archived on arXiv or published in a peer-reviewed journal); in the
+      paper's "Note added", Kim acknowledges concurrent independent results by
+      Kuwahara & Nishikawa and by Yang.
     license: "unknown"
     author_endorsement: "not-contacted"
+  - title: "Area Laws in Quantum Systems: Mutual Information and Correlations"
+    authors:
+      - "Michael M. Wolf"
+      - "Frank Verstraete"
+      - "Matthew B. Hastings"
+      - "J. Ignacio Cirac"
+    id: "doi:10.1103/PhysRevLett.100.070502"
+    type: "paper"
+    location: "https://doi.org/10.1103/PhysRevLett.100.070502"
+    relationship: "background"
+    note: >-
+      Establishes the thermal mutual-information area law I(A : BC)_σ ≲ β J |∂A|
+      used as a baseline bound in Section 3 (Proposition 1) and strengthened to
+      exponential decay in Theorem 1.
+  - title: "Markov Entropy Decomposition: A Variational Dual for Quantum Belief Propagation"
+    authors:
+      - "David Poulin"
+      - "Matthew B. Hastings"
+    id: "doi:10.1103/PhysRevLett.106.080403"
+    type: "paper"
+    location: "https://doi.org/10.1103/PhysRevLett.106.080403"
+    relationship: "background"
+    note: >-
+      Introduces the Markov entropy decomposition (MED) free-energy relaxation
+      whose exponential accuracy is established in Theorem 3.
+  - title: "Universal recovery maps and approximate sufficiency of quantum relative entropy"
+    authors:
+      - "Marius Junge"
+      - "Renato Renner"
+      - "David Sutter"
+      - "Mark M. Wilde"
+      - "Andreas Winter"
+    id: "doi:10.1007/s00023-018-0716-0"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00023-018-0716-0"
+    relationship: "background"
+    note: >-
+      Complex-strip interpolation framework motivating the Poisson–Hirschman
+      estimate in Proposition 1.
 
 related_formalizations:
   - id: "https://github.com/LionSR/QICLean"

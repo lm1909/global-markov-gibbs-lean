@@ -26,7 +26,7 @@ Quantum conditional mutual information $I(A : C \mid B)_\rho = S(\rho_{AB}) + S(
 - **Variational free-energy bounds (MED):** Theorem 3 gives rigorous exponential accuracy guarantees for the Markov entropy decomposition (MED) relaxation (Poulin–Hastings 2011; Ferris–Poulin 2013; Scalet et al. 2025), bounding $F^\star - F^\star_{A:C|B}$ uniformly at all inverse temperatures $\beta \ge 0$.
 - **Proof technique:** Kim's proof combines complex-strip Poisson–Hirschman interpolation (cf. Junge et al. 2018) with real-time unitary locality bounds in an ordered projective norm (cf. Haah–Hastings–Kothari–Low 2021), avoiding imaginary-time belief propagation altogether.
 - **Research audience:** Mathematical physicists studying quantum spin systems and equilibrium statistical mechanics, quantum information theorists working on entropy inequalities and approximate quantum Markov chains, and quantum/classical algorithms researchers working on thermal state preparation and variational free-energy estimation.
-- **Source note:** `hexagon:2612.03328v1` (`https://hexagonmath.org/2612.03328v1`) is a December 2026 preprint on Hexagon Math (which an offline automated reviewer cannot fetch directly). In the paper's *Note added*, Kim acknowledges concurrent independent results by Kuwahara & Nishikawa and by Yang.
+- **Source note:** `hexagon:2612.03328v1` (`https://hexagonmath.org/2612.03328v1`) is a December 2026 preprint posted on the Hexagon Math preprint server (not yet archived on arXiv or published in a peer-reviewed journal). In the paper's *Note added*, Kim acknowledges concurrent independent results by Kuwahara & Nishikawa and by Yang.
 
 ## Proof Architecture & Provenance
 
